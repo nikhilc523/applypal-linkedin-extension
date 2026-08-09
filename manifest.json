@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "ApplyPal — Queue from LinkedIn",
+  "version": "1.0.0",
+  "description": "Adds a Queue pill to LinkedIn job posts that sends the job straight to your ApplyPal dashboard.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://applypal.fly.dev/*",
+    "https://www.linkedin.com/*"
+  ],
+  "background": {
+    "service_worker": "background/sw.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "ApplyPal",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/*",
+        "https://www.linkedin.com/jobs/view/*",
+        "https://www.linkedin.com/jobs/collections/*",
+        "https://www.linkedin.com/jobs/search/*"
+      ],
+      "js": ["lib/scrape.js", "content/linkedin.js"],
+      "css": ["content/pill.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>ApplyPal</title>
+  </head>
+  <body>
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo">A</div>
+        <div>
+          <h1 class="login-title">ApplyPal</h1>
+          <p class="login-tagline">Queue jobs straight from LinkedIn</p>
+        </div>
+      </div>
+
+      <!-- Signed-out: login / register -->
+      <section id="auth-view">
+        <div class="login-tabs">
+          <button id="tab-login" class="active" type="button">Sign in</button>
+          <button id="tab-register" type="button">Create account</button>
+        </div>
+
+        <form id="auth-form" class="login-form">
+          <label class="field">
+            <span class="field-label">Username</span>
+            <input id="username" type="text" autocomplete="username" required />
+          </label>
+
+          <label class="field" id="display-field" hidden>
+            <span class="field-label">Display name</span>
+            <input id="display" type="text" placeholder="Optional" autocomplete="name" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Password</span>
+            <input id="password" type="password" autocomplete="current-password" required />
+          </label>
+
+          <label class="field" id="invite-field" hidden>
+            <span class="field-label">Invite code</span>
+            <input id="invite" type="text" placeholder="If required" />
+          </label>
+
+          <div id="error" class="login-error" hidden></div>
+
+          <button id="submit" class="btn-primary" type="submit">Sign in</button>
+        </form>
+
+        <button id="use-key" class="link-btn" type="button">Sign in with API key instead</button>
+      </section>
+
+      <!-- Signed-out: API key fallback (works without the server deploy) -->
+      <section id="key-view" hidden>
+        <form id="key-form" class="login-form">
+          <label class="field">
+            <span class="field-label">API key</span>
+            <input id="apikey" type="text" autocomplete="off" spellcheck="false"
+              placeholder="Dashboard → key icon → copy" required />
+          </label>
+          <div id="key-error" class="login-error" hidden></div>
+          <button id="key-submit" class="btn-primary" type="submit">Save key</button>
+        </form>
+        <button id="key-back" class="link-btn" type="button">← Back to sign in</button>
+      </section>
+
+      <!-- Signed-in -->
+      <section id="account-view" hidden>
+        <div class="account">
+          <div class="account-avatar" id="account-avatar">A</div>
+          <div class="account-meta">
+            <div class="account-name" id="account-name">—</div>
+            <div class="account-sub">Signed in · jobs queue to this account</div>
+          </div>
+        </div>
+        <p class="account-hint">
+          Open any LinkedIn job and click the blue <strong>Queue</strong> pill next to Apply.
+        </p>
+        <button id="signout" class="btn-neutral" type="button">Sign out</button>
+      </section>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
