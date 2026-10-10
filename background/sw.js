@@ -3,7 +3,7 @@
 // dashboard's authed endpoints. Content scripts never see the key; they just
 // message QUEUE_JOB and get a result back.
 
-const APPLYPAL_SERVER = 'https://applypal.fly.dev';
+import { APPLYPAL_SERVER } from '../lib/config.js';
 
 async function getApiKey() {
   const { apiKey } = await chrome.storage.local.get('apiKey');

@@ -7,7 +7,7 @@
 // requests when the server sends Access-Control-Allow-Origin '*', so the
 // extension is pure API-key auth, just like the /loop client.
 
-const APPLYPAL_SERVER = 'https://applypal.fly.dev';
+import { APPLYPAL_SERVER } from '../lib/config.js';
 
 const $ = (id) => document.getElementById(id);
 let mode = 'login'; // 'login' | 'register'
